@@ -1,0 +1,49 @@
+# Copyright 2025 Daytona Platforms Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "daytona-proxy-plugin"
+version = "0.1.0"
+description = "Monkey-patch plugin that injects system proxy settings into the daytona Python SDK"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Daytona Platforms Inc.", email = "support@daytona.io" },
+]
+requires-python = ">=3.8"
+# daytona_api_client / daytona_api_client_async are optional: the patch
+# silently skips any package that is not installed.
+dependencies = []
+keywords = ["daytona", "proxy", "plugin"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["daytona_proxy_plugin*"]
+
+# -----------------------------------------------------------------------
+# .pth file installation
+# -----------------------------------------------------------------------
+# setuptools places data_files with destination "" into the same directory
+# as the package files (i.e. site-packages) when building a wheel.
+# Python's site.py processes every *.pth file in site-packages at startup;
+# a line starting with "import" is executed as Python code, so
+# "import daytona_proxy_plugin" in daytona_proxy_plugin.pth causes our
+# __init__.py (and apply_patches()) to run before any user code.
+[tool.setuptools.data-files]
+"" = ["daytona_proxy_plugin.pth"]
